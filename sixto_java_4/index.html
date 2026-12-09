@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="description" content="Marvel Warsim 3D - a 3D hero vs villain battle game powered by Rust + WebAssembly.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=MedievalSharp&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="assets/svg/favicon.svg">
+  <link rel="stylesheet" href="css/app.css?v=9">
+  <title>Marvel Warsim 3D</title>
+</head>
+<body>
+  <!-- animated scenario backdrop (built by SceneBackground.js) -->
+  <div id="sceneBg"></div>
+
+  <!-- ===== top bar ===== -->
+  <header id="topBar">
+    <a id="logo" href="index.html" title="home"><img src="assets/svg/logo-mark.svg" alt="Marvel Warsim emblem"></a>
+    <div id="logoWordmark">Marvel Warsim 3D<span>hero vs villain &middot; Rust + WebAssembly</span></div>
+    <div id="toolbar">
+      <div id="sceneBar" role="group" aria-label="Choose a background scenario"></div>
+      <button id="soundBtn" class="toolBtn" title="Turn all sound on / off" aria-pressed="true">🔊 <span>Sound on</span></button>
+      <button id="musicBtn" class="toolBtn" title="Turn the music on / off" aria-pressed="true">🎵 <span>Music on</span></button>
+      <button id="menuBtn" class="toolBtn" title="Menu (Esc)" aria-haspopup="dialog">☰ <span>Menu</span></button>
+    </div>
+  </header>
+
+  <!-- ===== game ===== -->
+  <main id="game">
+    <section id="arenaCol">
+      <div id="stage">
+        <canvas id="view" width="1024" height="576"></canvas>
+        <div id="hud" hidden>
+          <div class="hudCard hero" id="hero"></div>
+          <div id="roundBanner">Round <b id="rd">1</b><span id="turn"></span></div>
+          <div class="hudCard villain" id="villain"></div>
+        </div>
+        <div id="floats"></div>
+        <div id="flash"></div>
+        <div id="loading">Loading the 3D engine&hellip;</div>
+        <div id="previewName" hidden></div>
+      </div>
+
+      <!-- attack buttons (battle) -->
+      <div id="ctrl" hidden></div>
+
+      <!-- pick screen -->
+      <div id="pick">
+        <h2>Choose your hero</h2><div class="grid" id="gh"></div>
+        <h2>Choose your weapon</h2><div class="grid" id="gw"></div>
+        <h2>Choose your armour</h2><div class="grid" id="ga"></div>
+        <button id="go" disabled>Pick all three to fight</button>
+      </div>
+    </section>
+
+    <!-- battle journal, to the right -->
+    <aside id="journal">
+      <h2>Battle Journal</h2>
+      <div id="log"></div>
+    </aside>
+  </main>
+
+  <!-- play again -->
+  <div id="end" hidden></div>
+  <div id="bye" hidden></div>
+
+  <!-- pause menu (built by GameMenu.js) -->
+  <div id="menu" role="dialog" aria-modal="true" hidden></div>
+
+  <footer>
+    &copy; <span id="year"></span> <span class="gold">Marvel Warsim 3D</span> <span id="ver">v9</span> &mdash; a college project. 3D engine written in Rust, compiled to WebAssembly.
+  </footer>
+
+  <!-- same order as the Java packages: utility, warrior, weapon, armour, then the main game -->
+  <script src="js/utility/Random.js?v=9"></script>
+  <script src="js/utility/Art.js?v=9"></script>
+  <script src="js/utility/Validator.js?v=9"></script>
+  <script src="js/utility/Printer.js?v=9"></script>
+
+  <script src="js/warrior/Warrior.js?v=9"></script>
+  <script src="js/warrior/CaptainAmerica.js?v=9"></script>
+  <script src="js/warrior/Hulk.js?v=9"></script>
+  <script src="js/warrior/SpiderMan.js?v=9"></script>
+  <script src="js/warrior/RedSkull.js?v=9"></script>
+  <script src="js/warrior/Thanos.js?v=9"></script>
+  <script src="js/warrior/Loki.js?v=9"></script>
+  <script src="js/warrior/IronMan.js?v=9"></script>
+  <script src="js/warrior/Thor.js?v=9"></script>
+  <script src="js/warrior/BlackPanther.js?v=9"></script>
+  <script src="js/warrior/DoctorStrange.js?v=9"></script>
+  <script src="js/warrior/CaptainMarvel.js?v=9"></script>
+  <script src="js/warrior/Ultron.js?v=9"></script>
+  <script src="js/warrior/Hela.js?v=9"></script>
+  <script src="js/warrior/GreenGoblin.js?v=9"></script>
+  <script src="js/warrior/Killmonger.js?v=9"></script>
+  <script src="js/warrior/Venom.js?v=9"></script>
+
+  <script src="js/weapon/Weapon.js?v=9"></script>
+  <script src="js/weapon/VibraniumShield.js?v=9"></script>
+  <script src="js/weapon/RepulsorGauntlet.js?v=9"></script>
+  <script src="js/weapon/Mjolnir.js?v=9"></script>
+  <script src="js/weapon/VibraniumClaws.js?v=9"></script>
+  <script src="js/weapon/Stormbreaker.js?v=9"></script>
+  <script src="js/weapon/MysticStaff.js?v=9"></script>
+  <script src="js/weapon/WebShooters.js?v=9"></script>
+  <script src="js/weapon/VibraniumSpear.js?v=9"></script>
+  <script src="js/weapon/IronManSuit.js?v=9"></script>
+
+  <script src="js/armour/Armour.js?v=9"></script>
+  <script src="js/armour/NanoSuit.js?v=9"></script>
+  <script src="js/armour/VibraniumWeave.js?v=9"></script>
+  <script src="js/armour/Hulkbuster.js?v=9"></script>
+  <script src="js/armour/AsgardianPlate.js?v=9"></script>
+  <script src="js/armour/KineticHabit.js?v=9"></script>
+  <script src="js/armour/TacticalKevlar.js?v=9"></script>
+  <script src="js/armour/SorcererMantle.js?v=9"></script>
+  <script src="js/armour/AdamantiumPlating.js?v=9"></script>
+
+  <!-- 3D engine, sound and scenery -->
+  <script src="js/engine/wasmData.js?v=9"></script>
+  <script src="js/engine/Engine3D.js?v=9"></script>
+  <script src="js/audio/AudioManager.js?v=9"></script>
+  <script src="js/scene/SceneBackground.js?v=9"></script>
+
+  <script src="js/menu/Settings.js?v=9"></script>
+  <script src="js/menu/GameMenu.js?v=9"></script>
+  <script src="js/Battle.js?v=9"></script>
+</body>
+</html>

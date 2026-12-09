@@ -1,0 +1,11 @@
+<svg viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Marvel Warsim emblem">
+  <circle cx="110" cy="110" r="104" fill="#140b1e" stroke="#c9a227" stroke-width="4"/>
+  <circle cx="110" cy="110" r="92" fill="none" stroke="#c9a227" stroke-width="1.5" opacity="0.55"/>
+  <circle cx="110" cy="110" r="70" fill="#c1121f"/>
+  <circle cx="110" cy="110" r="54" fill="#f3e6c9"/>
+  <circle cx="110" cy="110" r="38" fill="#c1121f"/>
+  <circle cx="110" cy="110" r="26" fill="#1d4ed8"/>
+  <path d="M110 88l6.5 15.5 16.5 1.5-12.5 11 4 16.5-14.5-9-14.5 9 4-16.5-12.5-11 16.5-1.5z" fill="#f3e6c9"/>
+  <path d="M40 170 180 50" stroke="#e8c766" stroke-width="7" stroke-linecap="round"/>
+  <path d="M40 170 180 50" stroke="#8b1e1e" stroke-width="2" stroke-linecap="round"/>
+</svg>

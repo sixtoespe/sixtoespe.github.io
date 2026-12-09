@@ -1,0 +1,1237 @@
+/* ============================================================
+   app.css  -  Marvel Warsim 3D
+   Same numbered-region layout as the earlier assignments.
+   1. Reset   2. Page background (scenario)
+   3. Top bar             4. Layout
+   5. Stage & HUD         6. Pick menus
+   7. Controls            8. Journal
+   9. End screen         10. Footer & responsive
+   11. Goodbye screen    12. Game menu (Esc)
+   ============================================================ */
+
+/* #region 1. Reset */
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: #eec;
+  background: #101;
+  font-family: "EB Garamond", Georgia, serif;
+  font-size: 17px;
+  line-height: 1.45;
+}
+h2 {
+  font-family: "Cinzel", Georgia, serif;
+  color: #ec6;
+  margin: 22px 0 8px;
+  font-size: 1.25rem;
+  letter-spacing: 0.04em;
+}
+/* #endregion */
+
+/* #region 2. Page background (scenario) */
+#sceneBg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: linear-gradient(to bottom, #101 0%, #112 55%, #224 100%);
+  transition: background 0.8s;
+}
+#sceneBg .glowOrb {
+  position: absolute;
+  left: 50%;
+  bottom: 8%;
+  width: 70vw;
+  height: 40vh;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse at center, #ec6 0%, transparent 70%);
+  opacity: 0.16;
+  pointer-events: none;
+}
+/* stars */
+.starLayer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: #eec;
+  animation: twinkle 3.5s ease-in-out infinite;
+}
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.15;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.6);
+  }
+}
+/* drifting mist */
+.mistLayer {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 50%;
+  pointer-events: none;
+  overflow: hidden;
+}
+.mistBand {
+  position: absolute;
+  bottom: 0;
+  width: 220%;
+  height: 100%;
+  background: linear-gradient(to top, #212, transparent);
+  opacity: 0.55;
+  animation: driftMist 32s linear infinite;
+}
+.mistBand.mistBandAlt {
+  animation-duration: 46s;
+  animation-direction: reverse;
+  opacity: 0.35;
+}
+@keyframes driftMist {
+  from {
+    transform: translateX(-10%);
+  }
+  to {
+    transform: translateX(-55%);
+  }
+}
+/* skyline silhouette (castle / ruins / forest / rocks / city) */
+.castleSilhouette {
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 38vh;
+  fill: #124;
+  pointer-events: none;
+}
+.castleSilhouette.farLayer {
+  fill: #124;
+  opacity: 0.55;
+  bottom: 3vh;
+  height: 34vh;
+}
+.castleSilhouette .window {
+  fill: #ec6;
+  animation: flicker 4s ease-in-out infinite;
+}
+@keyframes flicker {
+  0%, 100% {
+    opacity: 0.35;
+  }
+  45% {
+    opacity: 0.95;
+  }
+  55% {
+    opacity: 0.5;
+  }
+}
+/* floating candles / lanterns / fireflies / shards */
+.candleLayer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.orb {
+  position: absolute;
+  width: 10px;
+  height: 34px;
+  animation: candleFloat 10s ease-in-out infinite;
+}
+.orb .wax {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 26px;
+  background: #eec;
+  border-radius: 2px;
+}
+.orb .flame {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  width: 8px;
+  height: 14px;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse at center, #fec 0%, #ec6 55%, transparent 80%);
+  border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+  box-shadow: 0 0 12px 4px #ec6;
+  animation: flicker 2.2s ease-in-out infinite;
+}
+.orb.firefly, .orb.ember, .orb.shard, .orb.lantern {
+  height: 14px;
+  width: 14px;
+}
+.orb.firefly .flame, .orb.ember .flame {
+  top: 0;
+  border-radius: 50%;
+  width: 6px;
+  height: 6px;
+}
+.orb.shard .flame {
+  top: 0;
+  width: 8px;
+  height: 18px;
+  border-radius: 2px;
+  transform: translateX(-50%) rotate(25deg);
+  background: linear-gradient(#eec, #ec6);
+}
+.orb.lantern .flame {
+  top: 0;
+  width: 12px;
+  height: 16px;
+  border-radius: 3px;
+  background: radial-gradient(ellipse at center, #fec, #ec6);
+}
+@keyframes candleFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-16px);
+  }
+}
+/* rising embers */
+.emberLayer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.ember {
+  position: absolute;
+  bottom: 0;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #ec6;
+  box-shadow: 0 0 6px 2px #ec6;
+  animation-name: emberRise;
+  animation-timing-function: ease-in;
+  animation-iteration-count: infinite;
+}
+@keyframes emberRise {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--drift, 20px), -70vh);
+    opacity: 0;
+  }
+}
+/* #endregion */
+
+/* scenario colours (plain hex; the castle colours above are the default) */
+#sceneBg[data-scene="ruins"] {
+  background: linear-gradient(to bottom, #100 0%, #311 55%, #721 100%);
+}
+#sceneBg[data-scene="ruins"] .glowOrb {
+  background: radial-gradient(ellipse at center, #f83 0%, transparent 70%);
+}
+#sceneBg[data-scene="ruins"] .mistBand {
+  background: linear-gradient(to top, #411, transparent);
+}
+#sceneBg[data-scene="ruins"] .castleSilhouette {
+  fill: #211;
+}
+#sceneBg[data-scene="ruins"] .castleSilhouette .window {
+  fill: #f83;
+}
+#sceneBg[data-scene="ruins"] .orb .flame {
+  background: radial-gradient(ellipse at center, #fec 0%, #f83 55%, transparent 80%);
+  box-shadow: 0 0 12px 4px #f83;
+}
+#sceneBg[data-scene="ruins"] .orb.shard .flame {
+  background: linear-gradient(#eec, #f83);
+}
+#sceneBg[data-scene="ruins"] .orb.lantern .flame {
+  background: radial-gradient(ellipse at center, #fec, #f83);
+}
+#sceneBg[data-scene="ruins"] .ember {
+  background: #f83;
+  box-shadow: 0 0 6px 2px #f83;
+}
+#sceneBg[data-scene="ruins"] .star {
+  background: #eec;
+}
+#sceneBg[data-scene="forest"] {
+  background: linear-gradient(to bottom, #010 0%, #021 55%, #143 100%);
+}
+#sceneBg[data-scene="forest"] .glowOrb {
+  background: radial-gradient(ellipse at center, #7fb 0%, transparent 70%);
+}
+#sceneBg[data-scene="forest"] .mistBand {
+  background: linear-gradient(to top, #132, transparent);
+}
+#sceneBg[data-scene="forest"] .castleSilhouette {
+  fill: #022;
+}
+#sceneBg[data-scene="forest"] .castleSilhouette .window {
+  fill: #7fb;
+}
+#sceneBg[data-scene="forest"] .orb .flame {
+  background: radial-gradient(ellipse at center, #fec 0%, #7fb 55%, transparent 80%);
+  box-shadow: 0 0 12px 4px #7fb;
+}
+#sceneBg[data-scene="forest"] .orb.shard .flame {
+  background: linear-gradient(#eec, #7fb);
+}
+#sceneBg[data-scene="forest"] .orb.lantern .flame {
+  background: radial-gradient(ellipse at center, #fec, #7fb);
+}
+#sceneBg[data-scene="forest"] .ember {
+  background: #7fb;
+  box-shadow: 0 0 6px 2px #7fb;
+}
+#sceneBg[data-scene="forest"] .star {
+  background: #eec;
+}
+#sceneBg[data-scene="rocks"] {
+  background: linear-gradient(to bottom, #014 0%, #214 55%, #518 100%);
+}
+#sceneBg[data-scene="rocks"] .glowOrb {
+  background: radial-gradient(ellipse at center, #d8f 0%, transparent 70%);
+}
+#sceneBg[data-scene="rocks"] .mistBand {
+  background: linear-gradient(to top, #316, transparent);
+}
+#sceneBg[data-scene="rocks"] .castleSilhouette {
+  fill: #114;
+}
+#sceneBg[data-scene="rocks"] .castleSilhouette .window {
+  fill: #d8f;
+}
+#sceneBg[data-scene="rocks"] .orb .flame {
+  background: radial-gradient(ellipse at center, #fec 0%, #d8f 55%, transparent 80%);
+  box-shadow: 0 0 12px 4px #d8f;
+}
+#sceneBg[data-scene="rocks"] .orb.shard .flame {
+  background: linear-gradient(#eec, #d8f);
+}
+#sceneBg[data-scene="rocks"] .orb.lantern .flame {
+  background: radial-gradient(ellipse at center, #fec, #d8f);
+}
+#sceneBg[data-scene="rocks"] .ember {
+  background: #d8f;
+  box-shadow: 0 0 6px 2px #d8f;
+}
+#sceneBg[data-scene="rocks"] .star {
+  background: #eec;
+}
+#sceneBg[data-scene="city"] {
+  background: linear-gradient(to bottom, #112 0%, #425 55%, #c73 100%);
+}
+#sceneBg[data-scene="city"] .glowOrb {
+  background: radial-gradient(ellipse at center, #fd6 0%, transparent 70%);
+}
+#sceneBg[data-scene="city"] .mistBand {
+  background: linear-gradient(to top, #423, transparent);
+}
+#sceneBg[data-scene="city"] .castleSilhouette {
+  fill: #213;
+}
+#sceneBg[data-scene="city"] .castleSilhouette .window {
+  fill: #fd6;
+}
+#sceneBg[data-scene="city"] .orb .flame {
+  background: radial-gradient(ellipse at center, #fec 0%, #fd6 55%, transparent 80%);
+  box-shadow: 0 0 12px 4px #fd6;
+}
+#sceneBg[data-scene="city"] .orb.shard .flame {
+  background: linear-gradient(#eec, #fd6);
+}
+#sceneBg[data-scene="city"] .orb.lantern .flame {
+  background: radial-gradient(ellipse at center, #fec, #fd6);
+}
+#sceneBg[data-scene="city"] .ember {
+  background: #fd6;
+  box-shadow: 0 0 6px 2px #fd6;
+}
+#sceneBg[data-scene="city"] .star {
+  background: #eec;
+}
+/* #region 3. Top bar */
+#topBar {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 10px 22px;
+  background: linear-gradient(#101e, #1018);
+  border-bottom: 2px solid #ca2;
+}
+#logo {
+  width: 56px;
+  height: 56px;
+  filter: drop-shadow(0 0 8px #ca28);
+  transition: transform 0.25s;
+}
+#logo:hover {
+  transform: rotate(-8deg) scale(1.08);
+}
+#logo img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+#logoWordmark {
+  font-family: "Cinzel Decorative", "Cinzel", serif;
+  font-size: 1.6rem;
+  color: #eec;
+  text-shadow: 0 0 18px #ca28, 0 2px 4px #000c;
+  line-height: 1.1;
+}
+#logoWordmark span {
+  display: block;
+  font-family: "MedievalSharp", cursive;
+  font-size: 0.7rem;
+  color: #ec6;
+  letter-spacing: 0.05em;
+}
+#toolbar {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+#sceneBar {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+#sceneBar::before {
+  content: "Scenario";
+  font-family: "Cinzel", serif;
+  font-size: 0.75rem;
+  color: #ec6;
+  margin-right: 4px;
+}
+.sceneChip {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 2px solid #652;
+  background: #112c;
+  font-size: 1.15rem;
+  cursor: pointer;
+  transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+.sceneChip:hover {
+  transform: translateY(-2px);
+  border-color: #ec6;
+}
+.sceneChip.on {
+  border-color: #ec6;
+  box-shadow: 0 0 12px #ec6;
+  background: #536e;
+}
+.toolBtn {
+  font-family: "Cinzel", serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #eec;
+  background: #112d;
+  border: 2px solid #ca2;
+  border-radius: 999px;
+  padding: 7px 14px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+}
+.toolBtn:hover {
+  background: #436e;
+  transform: translateY(-1px);
+}
+.toolBtn[aria-pressed="false"] {
+  opacity: 0.6;
+  border-color: #644;
+  text-decoration: line-through;
+}
+/* #endregion */
+
+/* #region 4. Layout */
+#game {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 18px;
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 16px 20px 30px;
+  align-items: start;
+}
+#arenaCol {
+  min-width: 0;
+}
+/* #endregion */
+
+/* #region 5. Stage & HUD */
+#stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 3px solid #ca2;
+  border-radius: 14px;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 75%, #0001, #0007);
+  box-shadow: 0 10px 40px #0009, inset 0 0 60px #0008;
+}
+#stage::after {
+  /* darker ground at the bottom of the arena */
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 38%;
+  background: linear-gradient(transparent, #001a);
+  pointer-events: none;
+}
+#stage.shake {
+  animation: shake 0.45s;
+}
+#view {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+#loading {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: grid;
+  place-content: center;
+  font-family: "Cinzel", serif;
+  font-size: 1.3rem;
+  color: #ec6;
+  background: #101d;
+}
+#previewName {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  right: 0;
+  bottom: 10px;
+  text-align: center;
+  font-family: "Cinzel Decorative", serif;
+  font-size: 1.3rem;
+  color: #eec;
+  text-shadow: 0 0 14px #000;
+}
+#hud {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+.hudCard {
+  position: absolute;
+  top: 10px;
+  width: 34%;
+  background: #112c;
+  border: 2px solid #ca2;
+  border-radius: 10px;
+  padding: 6px 10px 7px;
+}
+.hudCard.hero {
+  left: 10px;
+}
+.hudCard.villain {
+  right: 10px;
+  text-align: right;
+  border-color: #822;
+}
+.nm {
+  font-family: "Cinzel", serif;
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: #eec;
+}
+.bar {
+  height: 13px;
+  background: #0009;
+  border: 2px solid #eec;
+  border-radius: 8px;
+  overflow: hidden;
+  margin: 3px 0;
+}
+.villain .bar i {
+  margin-left: auto;
+}
+.bar i {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: #4d8;
+  transition: width 0.7s;
+}
+.bar i.mid {
+  background: #fc4;
+}
+.bar i.low {
+  background: #f55;
+}
+.bar.ar {
+  height: 9px;
+}
+.bar.ar i {
+  background: #6ef;
+}
+.nums {
+  font-size: 0.78rem;
+  color: #dce;
+  line-height: 1.2;
+}
+.chips {
+  font-size: 0.74rem;
+  color: #bad;
+}
+#roundBanner {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  font-family: "Cinzel", serif;
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: #ec6;
+  text-shadow: 0 2px 6px #000;
+}
+#roundBanner span {
+  display: block;
+  font-family: "EB Garamond", serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 0.85rem;
+  color: #6ef;
+  white-space: nowrap;
+}
+#floats {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+.float {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-family: "Cinzel", serif;
+  font-weight: 700;
+  font-size: 2.2rem;
+  color: #fff;
+  text-shadow: 3px 3px 0 #b12, -2px -2px 0 #000;
+  animation: floatUp 1.3s forwards;
+}
+.float.miss {
+  color: #6ef;
+  font-size: 1.6rem;
+  text-shadow: 2px 2px 0 #000;
+}
+#flash {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  background: #fff;
+  opacity: 0;
+}
+#flash.on {
+  animation: flashAnim 0.25s;
+}
+@keyframes floatUp {
+  to {
+    transform: translate(-50%, -150%) scale(1.3);
+    opacity: 0;
+  }
+}
+@keyframes flashAnim {
+  0% {
+    opacity: 0.55;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes shake {
+  25% {
+    transform: translate(-7px, 4px);
+  }
+  50% {
+    transform: translate(6px, -4px);
+  }
+  75% {
+    transform: translate(-4px, -3px);
+  }
+}
+/* #endregion */
+
+/* #region 6. Pick menus */
+#pick {
+  margin-top: 4px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+.card {
+  background: #112c;
+  border: 2px solid #652;
+  border-radius: 12px;
+  padding: 8px;
+  text-align: center;
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+  transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+.card:hover {
+  transform: translateY(-4px);
+  border-color: #ec6;
+}
+.card:focus-visible {
+  outline: 3px solid #ec6;
+}
+.card.on {
+  border-color: #ec6;
+  box-shadow: 0 0 0 2px #ec65, 0 0 22px #ec68;
+  background: #436e;
+}
+.card svg {
+  width: 100%;
+  height: 120px;
+}
+.card b {
+  display: block;
+  font-family: "Cinzel", serif;
+  font-size: 0.95rem;
+}
+.card small {
+  color: #bad;
+}
+#go {
+  display: block;
+  margin: 22px auto 6px;
+  padding: 12px 38px;
+  font-family: "Cinzel Decorative", serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #eec;
+  background: linear-gradient(#a12, #611);
+  border: 3px solid #ec6;
+  border-radius: 10px;
+  cursor: pointer;
+  box-shadow: 0 5px 0 #300, 0 0 20px #ca25;
+}
+#go:hover:not(:disabled) {
+  filter: brightness(1.15);
+}
+#go:disabled {
+  background: #335;
+  border-color: #668;
+  box-shadow: none;
+  cursor: not-allowed;
+  font-size: 1rem;
+}
+/* #endregion */
+
+/* #region 7. Controls */
+#ctrl {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin: 16px 0 6px;
+}
+#ctrl button {
+  padding: 11px 22px;
+  font-family: "Cinzel", serif;
+  font-weight: 700;
+  font-size: 1rem;
+  color: #101;
+  background: linear-gradient(#ec6, #ca2);
+  border: 2px solid #eec;
+  border-radius: 10px;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #652;
+  transition: transform 0.1s;
+}
+#ctrl button:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+#ctrl button small {
+  display: block;
+  font-family: "EB Garamond", serif;
+  font-weight: 400;
+  font-size: 0.75rem;
+}
+#ctrl button:disabled {
+  opacity: 0.45;
+  cursor: wait;
+}
+/* #endregion */
+
+/* #region 8. Journal (right side) */
+#journal {
+  position: sticky;
+  top: 12px;
+  height: calc(100vh - 110px);
+  min-height: 360px;
+  max-height: 760px;
+  display: flex;
+  flex-direction: column;
+  background: #112c;
+  border: 2px solid #ca2;
+  border-radius: 12px;
+  padding: 4px 14px 12px;
+}
+#journal h2 {
+  margin: 10px 0 8px;
+  text-align: center;
+  border-bottom: 1px solid #ca26;
+  padding-bottom: 8px;
+}
+#log {
+  flex: 1;
+  overflow-y: auto;
+  font-size: 0.95rem;
+  padding-right: 4px;
+}
+#log p {
+  margin: 0 0 6px;
+  padding: 4px 8px;
+  border-left: 3px solid #555;
+  background: #fff0;
+  border-radius: 0 6px 6px 0;
+  animation: logIn 0.35s;
+}
+#log .h {
+  border-color: #6ef;
+  color: #cef;
+}
+#log .v {
+  border-color: #f66;
+  color: #fcc;
+}
+#log .a {
+  border-color: #b7f;
+  color: #dcf;
+}
+#log .m {
+  border-color: #ec6;
+  color: #fea;
+}
+#log .r {
+  border: none;
+  background: none;
+  text-align: center;
+  font-family: "Cinzel", serif;
+  color: #ec6;
+  margin-top: 10px;
+  letter-spacing: 0.1em;
+}
+@keyframes logIn {
+  from {
+    opacity: 0;
+    transform: translateX(14px);
+  }
+}
+/* #endregion */
+
+/* #region 9. End screen (play again) */
+#end {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-content: center;
+  gap: 12px;
+  text-align: center;
+  background: #001c;
+  backdrop-filter: blur(5px);
+  padding: 20px;
+  animation: fadeIn 0.6s;
+}
+#end h2 {
+  font-family: "Cinzel Decorative", serif;
+  font-size: clamp(3rem, 10vw, 6rem);
+  margin: 0;
+  text-shadow: 0 0 30px currentColor;
+}
+#end .win {
+  color: #ec6;
+}
+#end .lose {
+  color: #f55;
+}
+#end p {
+  font-size: 1.3rem;
+  margin: 0;
+}
+#end button {
+  padding: 13px 34px;
+  font-family: "Cinzel", serif;
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: #101;
+  background: linear-gradient(#ec6, #ca2);
+  border: 3px solid #eec;
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow: 0 5px 0 #652;
+}
+#end small {
+  display: block;
+  color: #bad;
+  margin-top: 8px;
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+}
+/* #endregion */
+
+/* #region 10. Footer & responsive */
+footer {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 14px;
+  font-size: 0.85rem;
+  color: #bad;
+  border-top: 1px solid #ca25;
+  background: #101a;
+}
+.gold {
+  color: #ec6;
+}
+@media (max-width: 1000px) {
+  #game {
+    grid-template-columns: 1fr;
+  }
+  #journal {
+    position: static;
+    height: 320px;
+    min-height: 0;
+  }
+  #logoWordmark {
+    font-size: 1.2rem;
+  }
+  .hudCard {
+    width: 38%;
+  }
+}
+@media (max-width: 600px) {
+  .hudCard .nums, .hudCard .chips {
+    display: none;
+  }
+  .nm {
+    font-size: 0.85rem;
+  }
+  #sceneBar::before {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+/* #endregion */
+
+/* #region 11. Goodbye screen (quit) */
+#bye {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: grid;
+  place-content: center;
+  gap: 14px;
+  text-align: center;
+  background: #101;
+  padding: 20px;
+  animation: fadeIn 0.6s;
+}
+#bye h2 {
+  font-family: "Cinzel Decorative", serif;
+  font-size: clamp(2.2rem, 7vw, 4.5rem);
+  margin: 0;
+  color: #ec6;
+}
+#bye p {
+  font-size: 1.3rem;
+  margin: 0;
+  font-style: italic;
+}
+#bye button {
+  justify-self: center;
+  padding: 10px 28px;
+  font-family: "Cinzel", serif;
+  font-weight: 700;
+  font-size: 1rem;
+  color: #eec;
+  background: transparent;
+  border: 2px solid #ca2;
+  border-radius: 10px;
+  cursor: pointer;
+}
+#bye button:hover {
+  background: #432;
+}
+#end .quit {
+  background: transparent;
+  color: #eec;
+  border: 3px solid #ca2;
+  box-shadow: none;
+  margin-left: 10px;
+}
+#end .quit:hover {
+  background: #432;
+}
+/* #endregion */
+
+/* #region 12. Game menu (Esc) */
+#menu {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: #000c;
+  backdrop-filter: blur(6px);
+  animation: fadeIn 0.25s;
+}
+#menu[hidden] {
+  display: none;
+}
+.menuBox {
+  width: min(470px, 100%);
+  max-height: 92vh;
+  overflow-y: auto;
+  padding: 22px 26px 18px;
+  color: #eec;
+  background: linear-gradient(#223, #112);
+  border: 3px solid #ca2;
+  border-radius: 16px;
+  box-shadow: 0 20px 60px #000, 0 0 40px #ca23;
+}
+.menuBox h2 {
+  margin: 0 0 4px;
+  font-family: "Cinzel Decorative", serif;
+  font-size: 1.9rem;
+  text-align: center;
+  color: #ec6;
+  text-shadow: 0 0 14px #ec65;
+}
+.menuSub {
+  margin: 0 0 14px;
+  font-size: 1rem;
+  text-align: center;
+  color: #99b;
+}
+.menuBtn {
+  display: block;
+  width: 100%;
+  margin: 9px 0;
+  padding: 12px 14px;
+  font-family: "Cinzel", serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #eec;
+  background: #1128;
+  border: 2px solid #ca2;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.12s;
+}
+.menuBtn:hover {
+  background: #436e;
+  transform: translateY(-1px);
+}
+.menuBtn:active {
+  transform: translateY(1px);
+}
+.menuBtn:focus-visible,
+.sw:focus-visible,
+.seg button:focus-visible,
+.menuRow input:focus-visible {
+  outline: 3px solid #6ef;
+  outline-offset: 2px;
+}
+.menuBtn[hidden] {
+  display: none;
+}
+.menuPrimary {
+  color: #101;
+  background: linear-gradient(#ec6, #ca2);
+  border-color: #eec;
+}
+.menuPrimary:hover {
+  background: linear-gradient(#fd8, #db3);
+}
+.menuDanger {
+  color: #f99;
+  border-color: #b12;
+}
+.menuHint {
+  margin: 12px 0 0;
+  font-size: 0.85rem;
+  text-align: center;
+  color: #99b;
+}
+.menuGroup h3,
+.menuH3 {
+  margin: 16px 0 2px;
+  font-family: "Cinzel", serif;
+  font-size: 0.9rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #ec6;
+}
+.menuRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid #ca23;
+}
+.menuRow label,
+.menuRow > span {
+  flex: 1;
+}
+.menuRow input[type="range"] {
+  width: 160px;
+  accent-color: #ec6;
+  cursor: pointer;
+}
+.menuRow output {
+  width: 3.4em;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: #ec6;
+}
+.menuButtons {
+  gap: 10px;
+  border-bottom: 0;
+}
+.sw {
+  position: relative;
+  flex: none;
+  width: 50px;
+  height: 28px;
+  background: #433;
+  border: 2px solid #644;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.sw i {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 20px;
+  height: 20px;
+  background: #eec;
+  border-radius: 50%;
+  transition: left 0.2s;
+}
+.sw[aria-checked="true"] {
+  background: #4d8;
+  border-color: #4d8;
+}
+.sw[aria-checked="true"] i {
+  left: 24px;
+}
+.seg {
+  display: flex;
+  gap: 4px;
+}
+.seg button {
+  padding: 5px 11px;
+  font-family: "Cinzel", serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #eec;
+  background: #1128;
+  border: 2px solid #ca2;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.seg button[aria-checked="true"] {
+  color: #101;
+  background: #ec6;
+}
+.menuList {
+  margin: 6px 0 4px;
+  padding-left: 22px;
+  line-height: 1.5;
+}
+.menuKeys {
+  width: 100%;
+  margin-bottom: 8px;
+  border-collapse: collapse;
+}
+.menuKeys td {
+  padding: 5px 4px;
+  border-bottom: 1px solid #ca23;
+}
+.menuKeys td:first-child {
+  width: 42%;
+  white-space: nowrap;
+}
+kbd {
+  padding: 1px 7px;
+  font-family: monospace;
+  font-size: 0.9rem;
+  color: #ec6;
+  background: #112;
+  border: 2px solid #ca2;
+  border-radius: 6px;
+}
+/* settings that change the whole page */
+body.noShake #stage.shake {
+  animation: none;
+}
+body.reduceMotion *,
+body.reduceMotion *::before,
+body.reduceMotion *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+@media (max-width: 520px) {
+  .menuRow input[type="range"] {
+    width: 110px;
+  }
+  .menuBox {
+    padding: 18px 16px 14px;
+  }
+}
+/* #endregion */
