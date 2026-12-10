@@ -451,7 +451,7 @@ header {
   margin: 0 auto;
 }
 .card {
-  background: #122;
+  background: rgb(18, 20, 20);
   border: 1px solid #334;
   border-radius: 14px;
   padding: 28px;
@@ -473,7 +473,7 @@ header {
     height: 52px;
     margin-bottom: 14px;
     border-radius: 12px;
-    background: rgba(63, 182, 139, 0.14);
+    background: rgba(7, 21, 16, 0.14);
     color: #699;
     font-size: 1.4em;
   }
@@ -486,8 +486,19 @@ header {
     margin: 0;
     color: #aab;
   }
-  .card .projectBtn {
-    margin-top: 18px;
+    .cards .card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .cards .card p + p {
+    margin-top: 12px;
+  }
+  .cards .card p:has(+ .projectBtn) {
+    margin-bottom: 18px;
+  }
+  .cards .card .projectBtn {
+    margin-top: auto;
   }
 
 .chips {
@@ -500,7 +511,7 @@ header {
   .chips li {
     padding: 4px 12px;
     border-radius: 999px;
-    background: rgba(63, 182, 139, 0.12);
+    background: rgba(14, 44, 33, 0.12);
     border: 1px solid rgba(63, 182, 139, 0.4);
     color: #699;
     font-family: "JetBrains Mono", "Consolas", monospace;
@@ -686,7 +697,7 @@ header {
   }
   .socialList a:hover {
     border-color: #498;
-    background: rgba(63, 182, 139, 0.08);
+    background: rgba(13, 42, 31, 0.08);
   }
   .socialList i {
     font-size: 1.4em;

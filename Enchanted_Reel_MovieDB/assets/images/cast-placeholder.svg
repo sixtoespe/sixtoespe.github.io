@@ -1,0 +1,18 @@
+<!--
+  Fallback avatar shown when TMDB has no profile photo for a cast member.
+  A cloaked/hooded silhouette keeps the mystery theme instead of a broken image icon.
+  Square + circle-safe: designed to be cropped with object-fit: cover in CSS.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <rect width="100" height="100" fill="#241733"/>
+  <path d="M50 20a22 22 0 0 1 22 22v4a30 34 0 0 0-44 0v-4a22 22 0 0 1 22-22z" fill="#3a2350"/>
+  <circle cx="50" cy="38" r="18" fill="#4a2f63"/>
+  <circle cx="50" cy="38" r="18" fill="none" stroke="#c9a227" stroke-width="1.5" opacity="0.4"/>
+  <path d="M8 100c0-32 16-44 42-44s42 12 42 44z" fill="#3a2350"/>
+  <path d="M8 100c0-32 16-44 42-44s42 12 42 44z" fill="none" stroke="#c9a227" stroke-width="2" opacity="0.5"/>
+  <g fill="#e8c766" opacity="0.85">
+    <circle cx="72" cy="18" r="1.6"/>
+    <circle cx="80" cy="29" r="1.1"/>
+    <circle cx="66" cy="10" r="1"/>
+  </g>
+</svg>

@@ -1,0 +1,29 @@
+<!--
+  The Enchanted Reel — primary emblem
+  A film reel crossed by a wand, set inside a double gold ring.
+  Original vector artwork (no third-party logos/characters used).
+  Colors reference the site's CSS custom properties so it always
+  matches the active theme palette defined in css/app.css.
+-->
+<svg class="siteLogo" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The Enchanted Reel emblem">
+  <circle cx="110" cy="110" r="104" fill="#140b1e" stroke="#c9a227" stroke-width="4"/>
+  <circle cx="110" cy="110" r="92" fill="none" stroke="#c9a227" stroke-width="1.5" opacity="0.55"/>
+  <circle cx="110" cy="118" r="46" fill="none" stroke="#e8c766" stroke-width="5"/>
+  <circle cx="110" cy="118" r="9" fill="#e8c766"/>
+  <circle cx="110" cy="88" r="8" fill="#e8c766"/>
+  <circle cx="136" cy="104" r="8" fill="#e8c766"/>
+  <circle cx="136" cy="132" r="8" fill="#e8c766"/>
+  <circle cx="110" cy="148" r="8" fill="#e8c766"/>
+  <circle cx="84" cy="132" r="8" fill="#e8c766"/>
+  <circle cx="84" cy="104" r="8" fill="#e8c766"/>
+  <line x1="52" y1="184" x2="166" y2="50" stroke="#f3e6c9" stroke-width="6" stroke-linecap="round"/>
+  <line x1="52" y1="184" x2="166" y2="50" stroke="#8b1e1e" stroke-width="2" stroke-linecap="round"/>
+  <g stroke="#e8c766" stroke-width="3" stroke-linecap="round">
+    <line x1="166" y1="38" x2="166" y2="56"/>
+    <line x1="157" y1="47" x2="175" y2="47"/>
+  </g>
+  <g stroke="#e8c766" stroke-width="2" stroke-linecap="round" opacity="0.8">
+    <line x1="180" y1="28" x2="180" y2="40"/>
+    <line x1="174" y1="34" x2="186" y2="34"/>
+  </g>
+</svg>

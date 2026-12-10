@@ -1,0 +1,40 @@
+<!--
+  Fallback poster art shown on a movie card / detail panel when TMDB
+  returns no poster_path. Night-sky + spellbook motif with baked-in
+  caption text (since this file is used as a CSS background-image,
+  we cannot overlay live DOM text on top of it for the card view).
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 342 512">
+  <defs>
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1c1030"/>
+      <stop offset="55%" stop-color="#2a1240"/>
+      <stop offset="100%" stop-color="#120a1a"/>
+    </linearGradient>
+  </defs>
+  <rect width="342" height="512" fill="url(#skyGrad)"/>
+  <g fill="#f3e6c9" opacity="0.85">
+    <circle cx="60" cy="70" r="1.6"/>
+    <circle cx="110" cy="40" r="1.2"/>
+    <circle cx="270" cy="60" r="1.6"/>
+    <circle cx="300" cy="110" r="1.2"/>
+    <circle cx="40" cy="150" r="1.2"/>
+    <circle cx="230" cy="30" r="1.4"/>
+    <circle cx="180" cy="90" r="1.1"/>
+  </g>
+  <circle cx="255" cy="75" r="30" fill="#e8c766" opacity="0.9"/>
+  <circle cx="267" cy="65" r="27" fill="#2a1240"/>
+  <path d="M0 512V300c30-24 60-10 82-30s10-40 45-46 55 22 82 6 40-34 71-24 40 34 62 24v282z" fill="#0d0713"/>
+  <g transform="translate(171 300)">
+    <path d="M-55 45 L0 25 L55 45 L55 105 L0 90 L-55 105 Z" fill="#3a2350" stroke="#c9a227" stroke-width="2"/>
+    <line x1="0" y1="25" x2="0" y2="90" stroke="#c9a227" stroke-width="1.5" opacity="0.7"/>
+    <line x1="-38" y1="47" x2="-8" y2="41" stroke="#e8c766" stroke-width="1.5" opacity="0.8"/>
+    <line x1="-38" y1="60" x2="-8" y2="54" stroke="#e8c766" stroke-width="1.5" opacity="0.8"/>
+    <line x1="-38" y1="73" x2="-8" y2="67" stroke="#e8c766" stroke-width="1.5" opacity="0.8"/>
+    <line x1="8" y1="41" x2="38" y2="47" stroke="#e8c766" stroke-width="1.5" opacity="0.8"/>
+    <line x1="8" y1="54" x2="38" y2="60" stroke="#e8c766" stroke-width="1.5" opacity="0.8"/>
+    <line x1="8" y1="67" x2="38" y2="73" stroke="#e8c766" stroke-width="1.5" opacity="0.8"/>
+  </g>
+  <text x="171" y="440" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="19" fill="#e8c766">No Poster Available</text>
+  <text x="171" y="465" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="12" fill="#c9b8dd">this reel is still being enchanted</text>
+</svg>

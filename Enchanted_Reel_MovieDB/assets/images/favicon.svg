@@ -1,0 +1,15 @@
+<!-- Favicon: simplified reel + wand emblem, legible at very small sizes -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <circle cx="32" cy="32" r="30" fill="#140b1e"/>
+  <circle cx="32" cy="34" r="14" fill="none" stroke="#e8c766" stroke-width="3"/>
+  <circle cx="32" cy="34" r="3" fill="#e8c766"/>
+  <circle cx="32" cy="26" r="2.6" fill="#e8c766"/>
+  <circle cx="39" cy="30" r="2.6" fill="#e8c766"/>
+  <circle cx="39" cy="38" r="2.6" fill="#e8c766"/>
+  <circle cx="32" cy="42" r="2.6" fill="#e8c766"/>
+  <circle cx="25" cy="38" r="2.6" fill="#e8c766"/>
+  <circle cx="25" cy="30" r="2.6" fill="#e8c766"/>
+  <line x1="14" y1="52" x2="46" y2="14" stroke="#f3e6c9" stroke-width="3" stroke-linecap="round"/>
+  <line x1="46" y1="12" x2="46" y2="18" stroke="#c9a227" stroke-width="2" stroke-linecap="round"/>
+  <line x1="43" y1="15" x2="49" y2="15" stroke="#c9a227" stroke-width="2" stroke-linecap="round"/>
+</svg>
