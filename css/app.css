@@ -486,6 +486,10 @@ header {
     margin: 0;
     color: #aab;
   }
+  .card .projectBtn {
+    margin-top: 18px;
+  }
+
 .chips {
   display: flex;
   flex-wrap: wrap;
